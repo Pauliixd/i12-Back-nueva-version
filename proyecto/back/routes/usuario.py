@@ -1,20 +1,21 @@
 from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
-#from fastapi.security import OAuth2PasswordRequestForm
+from fastapi.security import OAuth2PasswordRequestForm
 from sqlmodel import Session, select
 from datetime import timedelta
 
 # Importa tus modelos y configuración desde su ubicación real
 from models.usuario import Usuario, UserCreate, UserPublic, UserUpdate, PasswordUpdate
-from repositores.insumo_db import crear_usuario, obtener_todos_usuario, eliminar_usuario, modificar_usuario, obtener_usuario_dni #FALTA HACER EN REPOSITORES
-from database.db import get_db
+#from repositores.usuario_db import crear_usuario, obtener_todos_usuario, eliminar_usuario, modificar_usuario, obtener_usuario_dni
+ #FALTA HACER EN REPOSITORES
+from database.database import get_db
 
 #FALTA HACER EL SERVICE
 from services.user_services import (
     obtener_password_hash,
     verificar_password,
     crear_token_acceso,
-    get_current_user,
+   # get_current_user,
     ACCESS_TOKEN_EXPIRE_MINUTES
 )
 
@@ -44,16 +45,16 @@ async def registrar_usuario(
         email= usuario_in.email,
         nombre= usuario_in.nombre,
         apellido=usuario_in.apellido,
-        password_hashed=obtener_password_hash(usuario_in.password_hashed),
+        password_hashed=obtener_password_hash(usuario_in.password),
         disabled=False,
     )
     db.add(nuevo_user)
     db.commit()
     db.refresh(nuevo_user)
     
-    return {"mensaje" : "usuario registrado perrrooooooo"}
+    return {"mensaje" : "usuario registrado"}
 
-@router.post("/login")
+@router.post("/token")
 async def login_para_obtener_token(
     form_data:Annotated[OAuth2PasswordRequestForm, Depends()],
     db: Annotated[Session, Depends(get_db)],

@@ -2,6 +2,9 @@ from fastapi import APIRouter
 from models.insumo import Insumo
 from repositores.insumo_db import crear_insumo, obtener_todos_insumos, eliminar_insumo, modificar_insumo, obtener_insumo_id
 
+from services.user_services import get_current_user, RoleChecker
+
+
 router = APIRouter()
 
 @router.get("/insumos/")

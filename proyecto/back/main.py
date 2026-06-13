@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from routes import insumos
+from routes import insumos, usuario
 
 from sqlmodel import SQLModel, Session
 
@@ -15,6 +15,7 @@ app = FastAPI()
 #instancia de la clase de FastApi (esto nos va a dar todas las funcionalidades)
 
 app.include_router(insumos.router)
+app.include_router(usuario.router)
 
 @app.get("/")
 async def root():
@@ -107,6 +108,5 @@ def cargar_datos_prueba():
         print("Todos los datos de prueba cargados correctamente")
 
 
-if __name__ == "__main__":
-    crear_bd()
+crear_bd()
     #cargar_datos_prueba()

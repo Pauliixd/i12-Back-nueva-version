@@ -31,6 +31,5 @@ def eliminar_insumo(id: int):
         return {"ok": True} 
 
 def modificar_insumo(id, ins): 
-     insumo = obtener_insumo_id(id)
-     with get_session() as session:
-         session.add() 
+    pass 
+    #terminar despues 
